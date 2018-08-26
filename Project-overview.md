@@ -16,15 +16,31 @@ As a result, current knowledge is incomplete and inconsistent with respect to th
 ### Technical Barriers:
 * Lack of a versatile model with functionalities and a resolution that is suitable for investigating different scenarios (configurations of factors identified in "Knowledge gap") of closed-loop recycling of vehicle scrap alloys
 * The same model should also automates the uncertainty analysis of key factors in estimating the climate mitigation potential of closed-loop recycling of vehicle scrap alloys
-* A comprehensive data set, reflective of current knowledge of scrap alloy management from retired vehicles of different types, is not available for use in the model mentioned above.
+* A comprehensive data set, reflective of current knowledge of vehicle EoL and scrap alloy management, is not available for use in the model mentioned above.
 
 ### Expected Outcomes:
 By filling the knowledge gaps and overcome the technical barriers identified above, this project is expected to produce following outcomes:
 * A systematic review of existing and missing factors of data and modeling approaches that contribute to the inconsistency in estimating climate mitigation potential of closed-loop recycling of vehicle scrap alloys
-* Quantify the contribution of these factors at both vehicle and fleet levels, including:
-1. 
-* Reveal
+* Quantify the uncertainties from varying individual vehicle type-related factors, including:
+1. Different combinations of min and max values of process energy consumption data for different steps of vehicle EoL and scrap alloy management.
+2. Min and max values for the closed-loop scrap recycling rates 
+3. With or without consideration of "cross-mixing" of vehicle components (e.g., engine blocks from different vehicle types)
+4. With or without consideration of sorting errors for alloys of different bulk metal groups
+5. With or without consideration of thermodynamic limits of alloy elements removal during scrap re-melting
+6. With or without consideration of scrap quality loss (i.e., blending may be needed when a certain or more alloy element concentrations in the re-melted scrap exceed or fall below the specification)
+7. Different alloy compositions of vehicle components
+* Quantify the uncertainties from varying vehicle fleet-related factors, including:
+1. Fleet profile (e.g., share of lightweight vehicles)
+2. Different assumptions of vehicle outflow (i.e., retirement of vehicles) from MFA studies
+* Quantify the uncertainties from varying other factors, including:
+1. Assumptions regarding scrap alloy management (e.g., 
+2. Share of energy sources (e.g., share of electricity as energy source for steel hot rolling process)
+3. Energy source efficiency (e.g., the energy efficiency of a typical industrial boiler)
+4. Emission factors of energy sources (e.g., GHG emission factor for electricity)
+* Identify factors that , including:
+1. Factors whose boundary conditions are
 
 ### Expected Contributions:
-* a comprehensive literature synthesis to understand quantitatively how these factors may influence the conclusion on the climate benefits of recycling metals in vehicle manufacturing.
-* present a model that is scalable to accommodate the future updates in data and assumptions regarding these factors, which is necessary to ensure a consistent modeling methodology to continue improving the understanding of this topic.
+* a comprehensive literature synthesis to understand quantitatively how these factors may influence the conclusion on the climate mitigation  of recycling metals in vehicle manufacturing.
+* 
+* A model that is scalable to accommodate the future updates in data and assumptions regarding these factors, which is necessary to ensure a consistent modeling methodology to continue improving the understanding of this topic.
