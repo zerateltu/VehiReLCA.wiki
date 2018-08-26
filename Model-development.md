@@ -20,7 +20,7 @@ This module calls "Metal_data_parsing" function to parse the input data of
 This module uses an exogenous variable to input the inflows (vehicle demand) and outflows (vehicle retirement) data from MFA studies. The total alloy demand is scaled based on the estimated inflows of all types of vehicles for a given year. Similarly, the total amount of alloy scraps that are potentially available for recycling is scaled based on the outflow of retired vehicles for a given year.
 
 ### EoL_MOD
-**Dismantling**
+**Dismantling:**
 After retired vehicles are collected, the “de-polluting” process removes the battery, air conditioning refrigerant, fuel and other fluids. Next, different components of the vehicle (e.g., engine, wheels, tires) are dismantled for reuse/remanufacturing or for shredding (separately). The remaining “hulk” of the vehicle is sent to shredding to retrieved the scrap metal for recycling purpose. For the purpose of this study, we focus solely on dismantled vehicle parts and car hulk that are shredded for scrap metal recycling. 
 
 As illustrated in Figure 2, the mass of different alloys from a single vehicle (of a certain type) that enter the recycling stream can be calculated by:
@@ -36,7 +36,7 @@ Where:
 
 The resulting matrix is scaled up by the (k) types of vehicles and corresponding volume (m) to form a 3D tensor “Scrap_Com_Vehi_matrix” where the rows (n) and columns (j) represent the total mass of different alloys (to be shredded) from different components of a certain type of vehicle, respectively; and the third dimension representing each of the k types of vehicles that corresponds to a specific (n,j) matrix.
 
-**Shredding**
+**Shredding:**
 The scrap alloy mix vector (Sam_v, nx1) contains the mass of scrap alloys of different metal groups from shredding a certain type of vehicle component (Figure 3). In addition to mass, it is necessary to know the AE compositions of alloys such that the virgin material demand during Blending step could be quantified.
 
 ![Figure 3](https://github.com/zerateltu/VehiReLCA/blob/master/Figures%20folder/Shredding.jpg)
@@ -50,10 +50,9 @@ Where:
 ### LCA_MOD
 The core of the LCA module is a physical input-output table (PIOT, dimension=n,n) that contains the metals of different degrees of fabrication (e.g., steel hot rolled, steel hot rolled & stamped). As the alloy demand vector y (n,1) is likely different between vehicle components (e.g., powertrain, body-in-white), the calculation of environmental impacts is an iterative process where each vehicle component undergoes the same calculation procedure illustrated below (Figure 1) and the total environmental impacts are summed across all components for an entire vehicle.
 
-![Figure 1](https://github.com/zerateltu/VehiReLCA/blob/master/Figures%20folder/LCA%20module_component%20lvl.jpg)
+![Figure 1](https://github.com/zerateltu/VehiReLCA/blob/master/Figures%20folder/LCA_module_component_lvl%20no_title.jpg)
 **Figure 1** Calculation procedure for environment impacts from vehicle component manufacturing
 
 The first step is to calculate the total material output vector x (n,1) using Leontief inverse of the PIOT (PIOT_A) and material demand vector y for a given vehicle component. Meanwhile, the normalized energy consumption for manufacturing individual material (vector EO) is broken down into several energy sources (vector ES) by a Hadamard product between the two vectors. The resulting vector is then multiplied (Hadamard product) by an energy efficiency (per energy source) vector (eff) to arrive at a normalized energy consumption matrix (m,n) with each row and each column representing energy use from a certain source (e.g., electricity use) and a certain manufacturing process (e.g., hot rolling of steel), respectively.
 
 The second step is to multiply the resulting matrix with the total material output vector x such that the total energy consumption (by energy source) is obtained (a mx1 vector). The final step is to multiply this vector with an emission factor (by energy source) vector (EF) to arrive at the total emission for manufacturing a specific vehicle component.
-
