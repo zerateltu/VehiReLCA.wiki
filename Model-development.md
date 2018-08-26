@@ -1,10 +1,10 @@
 ### List of modules and [current status]
 1. Data_parsing_MOD: data parsing module (that calls "Metal_data_parsing" function) [Done, wait for final check]
-2. MFA_MOD: generates number of vehicles (demand,retirement) for Data_parsing_MOD [Done, wait for final check]
-3. Scrap_reuseability_MOD: generate scrap reusability by explicitly considering AE concentration [Done, wait for final check]
-4. LCA_MOD: does LCA calculations [Done, wait for final check]
-5. Visualization_MOD: generates plots [Done, wait for final check]
-6. Wrapper_MOD: a wrapper that runs all modules according to the input [Not started]
+2. MFA_MOD: generates number of vehicles (demand and retirement) of each type for a given span of years [Done, wait for final check]
+3. EoL_MOD: generate scrap reusability by explicitly considering AE concentration [Done, wait for final check]
+4. LCA_MOD: calculates the energy and GHG emissions of the vehicle life cycle (excluding use phase) [Done, wait for final check]
+5. Visualization_MOD: generates plots of the LCA results [Done, wait for final check]
+6. Wrapper_MOD: a wrapper that runs all modules by a given execution configuration [Not started]
 
 
 ### List of helper functions and [current status]
