@@ -58,7 +58,8 @@ For example, separating scrap aluminum alloys from the rest of shredded scraps m
 5. Random shuffling of the rows of “set-aside matrix”;
 6. Add the shuffled “set-aside matrix” back to “scrap group-AE matrix” (element-wise addition)
 
-![Figure 3](https://github.com/zerateltu/VehiReLCA/blob/master/Figures%20folder/Sorting%20w%20rand%20error.jpg)
+<img src="https://github.com/zerateltu/VehiReLCA/blob/master/Figures%20folder/Sorting%20w%20rand%20error.jpg" alt="Figure 1" width="400" height="350">
+
 **Figure 3.** Illustration of applying a random sorting error
 
 After sorting, the shredded scrap alloys of same metal group are re-melted, during which the some of the AEs are oxidized and entrained in the slag while others remain in the bulk liquid metal phase. To quantify the distribution of individual AEs requires metallurgical experiments and detailed thermodynamic modeling, which is beyond the scope of this study. A “thermodynamic filter matrix”, based on the yield data of AEs (in resulting intermediate scrap alloys) during re-melting process collected from literature, is applied to the sorted scrap flows (rows of the “scrap group-AE matrix”) to derive the intermediate scrap alloy matrix (where each row represents an intermediate scrap alloy of certain metal group)
