@@ -23,10 +23,10 @@ This module uses an exogenous variable to input the inflows (vehicle demand) and
 **Dismantling:**
 After retired vehicles are collected, the “de-polluting” process removes the battery, air conditioning refrigerant, fuel and other fluids. Next, different components of the vehicle (e.g., engine, wheels, tires) are dismantled for reuse/remanufacturing or for shredding (separately). The remaining “hulk” of the vehicle is sent to shredding to retrieved the scrap metal for recycling purpose. For the purpose of this study, we focus solely on dismantled vehicle parts and car hulk that are shredded for scrap metal recycling. 
 
-As illustrated in Figure 2, the mass of different alloys from a single vehicle (of a certain type) that enter the recycling stream can be calculated by:
+As illustrated in Figure 1, the mass of different alloys from a single vehicle (of a certain type) that enter the recycling stream can be calculated by:
 
-![Figure 2](https://github.com/zerateltu/VehiReLCA/blob/master/Figures%20folder/Dismantling_cal.jpg)
-**Figure 2** Calculation procedure for scrap alloys in Dismantling step
+![Figure 1](https://github.com/zerateltu/VehiReLCA/blob/master/Figures%20folder/Dismantling_cal.jpg)
+**Figure 1.** Calculation procedure for scrap alloys in Dismantling step
 
 Where:
 	_**Alloy-to-recycling_matrix**_: an alloy (row=n) by vehicle component (column=j) matrix that contains the mass of alloy (kg) per vehicle that enters the recycling stream, (n,j);
@@ -37,15 +37,31 @@ Where:
 The resulting matrix is scaled up by the (k) types of vehicles and corresponding volume (m) to form a 3D tensor “Scrap_Com_Vehi_matrix” where the rows (n) and columns (j) represent the total mass of different alloys (to be shredded) from different components of a certain type of vehicle, respectively; and the third dimension representing each of the k types of vehicles that corresponds to a specific (n,j) matrix.
 
 **Shredding:**
-The scrap alloy mix vector (Sam_v, nx1) contains the mass of scrap alloys of different metal groups from shredding a certain type of vehicle component (Figure 3). In addition to mass, it is necessary to know the AE compositions of alloys such that the virgin material demand during Blending step could be quantified.
+The scrap alloy mix vector (Sam_v, nx1) contains the mass of scrap alloys of different metal groups from shredding a certain type of vehicle component (Figure 2). In addition to mass, it is necessary to know the AE compositions of alloys such that the virgin material demand during Blending step could be quantified.
 
-![Figure 3](https://github.com/zerateltu/VehiReLCA/blob/master/Figures%20folder/Shredding.jpg)
-**Figure 3** Illustration of deriving “scrap alloy mix matrix (Sam-m)”
+![Figure 2](https://github.com/zerateltu/VehiReLCA/blob/master/Figures%20folder/Shredding.jpg)
+**Figure 2.** Illustration of deriving “scrap alloy mix matrix (Sam-m)”
 
 Where:
 	_**Sam_m**_: mass of AE (m) in a scrap alloy (n) from a certain type of component, kg, (n,m);
 	**_Sam_v_**: mass of scrap alloy (n) from a certain type of component, kg, (n,1);
 	_**Alloy_com_matrix**_: normalized mass of AE (m) in a certain alloy (n) (kg/kg alloy), (n,m)
+
+**Sorting and re-melting:**
+The shredded scraps are sorted by their respective metal groups. Due to imperfect sorting, some scraps of other metal groups may also be mixed into the designated scrap stream, which may lead to potential contaminations and hence more virgin material uses during Blending step. We use a random sorting error algorithm to represent different imperfect sorting situations.
+
+For example, separating scrap aluminum alloys from the rest of shredded scraps may be subject to a 2% random soring error (Figure 3). The following multi-step approach is applied to derive the sorted scrap aluminum alloy stream by explicitly considering the random soring error:
+1.	Sum up the AE mass of shredded scraps of aluminum (summation across rows of aluminum alloys)
+2.	Accordingly, sum up the AE mass of shredded scraps of other metal groups (summation across rows, by metal group)
+3.	2% by mass of scrap aluminum alloy mix (from summation) is set aside (subtraction from the “scrap group-AE matrix” to form “set-aside matrix”); 
+4.	Accordingly, 2% by mass of scrap alloy mix of other metal groups (from summation) is set aside (subtraction from “scrap group-AE matrix” to form “set-aside matrix”);
+5.	Random shuffling of the rows of “set-aside matrix”;
+6.	Add the shuffled “set-aside matrix” back to “scrap group-AE matrix” (element-wise addition)
+
+After sorting, the shredded scrap alloys of same metal group are re-melted, during which the some of the AEs are oxidized and entrained in the slag while others remain in the bulk liquid metal phase. To quantify the distribution of individual AEs requires metallurgical experiments and detailed thermodynamic modeling, which is beyond the scope of this study. A “thermodynamic filter matrix”, based on the yield data of AEs (in resulting intermediate scrap alloys) during re-melting process collected from literature, is applied to the sorted scrap flows (rows of the “scrap group-AE matrix”) to derive the intermediate scrap alloy matrix (where each row represents an intermediate scrap alloy of certain metal group)
+
+![Figure 3](https://github.com/zerateltu/VehiReLCA/blob/master/Figures%20folder/Sorting%20w%20rand%20error.jpg)
+**Figure 3.** Illustration of applying a random sorting error
 
 ### LCA_MOD
 The core of the LCA module is a physical input-output table (PIOT, dimension=n,n) that contains the metals of different degrees of fabrication (e.g., steel hot rolled, steel hot rolled & stamped). As the alloy demand vector y (n,1) is likely different between vehicle components (e.g., powertrain, body-in-white), the calculation of environmental impacts is an iterative process where each vehicle component undergoes the same calculation procedure illustrated below (Figure 1) and the total environmental impacts are summed across all components for an entire vehicle.
