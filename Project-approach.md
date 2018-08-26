@@ -5,14 +5,17 @@ It should be noted that these recycling benefits are contingent upon other setti
 ### Model structure
 The major modules and structure of the model are shown in Figure 1. The "Data_parsing_MOD" reformats the input data into the required formats by subsequent modules. The "MFA_MOD" provides new vehicle demand and number of vehicles retired in a given year, which is fed to both "EoL_MOD" and "LCA_MOD". In "EoL_MOD", the calculation of scrap alloys available to offset the demand 
 
-![Figure 1](https://github.com/zerateltu/VehiReLCA/blob/master/Figures%20folder/Model%20structure.jpg =600x600)
+<img src="https://github.com/zerateltu/VehiReLCA/blob/master/Figures%20folder/Model%20structure.jpg" alt="Figure 1" width="500" height="400">
+
 **Figure 1.** Model structure
 
 ### Major activities for model development
 **Create new functionalities:**
 There are multiple cases where new functionalities are needed to enable a . For instance, by creating step-wise functions and different execution configurations for EoL module, we are able to investigate the possible difference in virgin material needs between "cross-mixing" and "no cross-mixing" scenarios (Figure 2). "Cross-mixing" refers to the situation where same vehicle component (e.g., engine blocks) from different types of vehicles are mixed together before shredding. This could potentially increase the , leading to higher virgin metal demand in the subsequent Blending step. Such a 
 
-![Figure 2](https://github.com/zerateltu/VehiReLCA/blob/master/Figures%20folder/Two%20execution%20configurations%20of%20EoL%20module.jpg)
+<img src="https://github.com/zerateltu/VehiReLCA/blob/master/Figures%20folder/Two%20execution%20configurations%20of%20EoL%20module.jpg" alt="Figure 2" width="600" height="400">
+
+**Figure 2.** Execution configurations of EoL module for "cross-mixing" and "no cross-mixing" scenarios
 
 **Automate uncertainty analysis:**
 
