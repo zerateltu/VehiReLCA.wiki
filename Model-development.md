@@ -3,7 +3,7 @@
 2. MFA_MOD: generates number of vehicles (demand and retirement) of each type for a given span of years [_Done, wait for final check_]
 3. EoL_MOD: calculates the amount of scrap alloys that can be used for closed-loop recycling [_Done, wait for final check_]
 4. LCA_MOD: calculates the energy and GHG emissions of the vehicle life cycle (excluding use phase) [_Done, wait for final check_]
-5. Visualization_MOD: generates plots of the LCA results [_Done, wait for final check_]
+5. Visualization_MOD: generates plots of the LCA results [_Needs update_]
 6. Wrapper_MOD: a wrapper that runs all modules by a given execution configuration [_Not started_]
 
 ### List of helper functions and [current status]
@@ -51,12 +51,12 @@ Where:
 The shredded scraps are sorted by their respective metal groups. Due to imperfect sorting, some scraps of other metal groups may also be mixed into the designated scrap stream, which may lead to potential contaminations and hence more virgin material uses during Blending step. We use a random sorting error algorithm to represent different imperfect sorting situations.
 
 For example, separating scrap aluminum alloys from the rest of shredded scraps may be subject to a 2% random soring error (Figure 3). The following multi-step approach is applied to derive the sorted scrap aluminum alloy stream by explicitly considering the random soring error:
-1.	Sum up the AE mass of shredded scraps of aluminum (summation across rows of aluminum alloys)
-2.	Accordingly, sum up the AE mass of shredded scraps of other metal groups (summation across rows, by metal group)
-3.	2% by mass of scrap aluminum alloy mix (from summation) is set aside (subtraction from the “scrap group-AE matrix” to form “set-aside matrix”); 
-4.	Accordingly, 2% by mass of scrap alloy mix of other metal groups (from summation) is set aside (subtraction from “scrap group-AE matrix” to form “set-aside matrix”);
-5.	Random shuffling of the rows of “set-aside matrix”;
-6.	Add the shuffled “set-aside matrix” back to “scrap group-AE matrix” (element-wise addition)
+1. Sum up the AE mass of shredded scraps of aluminum (summation across rows of aluminum alloys)
+2. Accordingly, sum up the AE mass of shredded scraps of other metal groups (summation across rows, by metal group)
+3. 2% by mass of scrap aluminum alloy mix (from summation) is set aside (subtraction from the “scrap group-AE matrix” to form “set-aside matrix”); 
+4. Accordingly, 2% by mass of scrap alloy mix of other metal groups (from summation) is set aside (subtraction from “scrap group-AE matrix” to form “set-aside matrix”);
+5. Random shuffling of the rows of “set-aside matrix”;
+6. Add the shuffled “set-aside matrix” back to “scrap group-AE matrix” (element-wise addition)
 
 ![Figure 3](https://github.com/zerateltu/VehiReLCA/blob/master/Figures%20folder/Sorting%20w%20rand%20error.jpg)
 **Figure 3.** Illustration of applying a random sorting error
@@ -64,9 +64,12 @@ For example, separating scrap aluminum alloys from the rest of shredded scraps m
 After sorting, the shredded scrap alloys of same metal group are re-melted, during which the some of the AEs are oxidized and entrained in the slag while others remain in the bulk liquid metal phase. To quantify the distribution of individual AEs requires metallurgical experiments and detailed thermodynamic modeling, which is beyond the scope of this study. A “thermodynamic filter matrix”, based on the yield data of AEs (in resulting intermediate scrap alloys) during re-melting process collected from literature, is applied to the sorted scrap flows (rows of the “scrap group-AE matrix”) to derive the intermediate scrap alloy matrix (where each row represents an intermediate scrap alloy of certain metal group)
 
 **Blending:**
-After the intermediate scrap alloy is allocated to make different target alloy, blending may be necessary to ensure that none of the AEs exceed the limit of the respective target alloys. The following steps are involved in the blending
+After the intermediate scrap alloy is allocated to make different target alloy, blending may be necessary to ensure that none of the AEs exceed the limit of the respective target alloys. The following steps are involved in the blending process:
+1. Dilution of bulk metal: bulk metal is added to reduce the concentrations of certain AEs that are initially over the limit of the target alloy
+2. Addition of alloying elements (Res): after dilution, the concentrations of certain AEs may fall below the limit; therefore, additional mass of these AEs need to be added to maintain the functionality of the target alloy.
+3. Re-balancing: Blending also increases the total mass of the resulting target alloy, which may cause a surplus in its supply to the designated application (e.g., manufacturing a certain number of engines) and hence indicates an “over-allocation” of intermediate scrap alloy to this target alloy. Such an “over-allocation” may lead to an insufficient allocation of intermediate scrap alloy supply to other target alloys, leading to a higher demand for target alloys produced from virgin sources to fulfill the corresponding designated applications. Therefore, a re-balancing step may be necessary to: (1) re-allocate the mass such that minimal extra intermediate scrap alloy is assigned to making a certain target alloy while (2) ensuring that the demand for that target alloy is met after blending. Ideally, after re-balancing, a proper amount of the intermediate scrap alloy is allocated for manufacturing a certain target alloy such that mass of that target alloy after blending is equal to the demand for a designated application
 
-_**Detailed equations are in the SI of the manuscript (in preparation) and will be available to public upon the publication of the article**_
+_**Detailed equations employed in the Blending function are summarized in the SI of the manuscript (in preparation) and will be available to public upon the publication of the article**_
 
 ### LCA_MOD
 The core of the LCA module is a physical input-output table (PIOT, dimension=n,n) that contains the metals of different degrees of fabrication (e.g., steel hot rolled, steel hot rolled & stamped). As the alloy demand vector y (n,1) is likely different between vehicle components (e.g., powertrain, body-in-white), the calculation of environmental impacts is an iterative process where each vehicle component undergoes the same calculation procedure illustrated below (Figure 4) and the total environmental impacts are summed across all components for an entire vehicle.
