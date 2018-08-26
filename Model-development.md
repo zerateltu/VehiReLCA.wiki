@@ -58,7 +58,7 @@ For example, separating scrap aluminum alloys from the rest of shredded scraps m
 5. Random shuffling of the rows of “set-aside matrix”;
 6. Add the shuffled “set-aside matrix” back to “scrap group-AE matrix” (element-wise addition)
 
-<img src="https://github.com/zerateltu/VehiReLCA/blob/master/Figures%20folder/Sorting%20w%20rand%20error.jpg" alt="Figure 1" width="400" height="250">
+<img src="https://github.com/zerateltu/VehiReLCA/blob/master/Figures%20folder/Sorting%20w%20rand%20error.jpg" alt="Figure 1" width="400" height="200">
 
 **Figure 3.** Illustration of applying a random sorting error
 
