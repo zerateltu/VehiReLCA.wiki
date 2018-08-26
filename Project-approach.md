@@ -4,7 +4,7 @@ It should be noted that these recycling benefits are contingent upon other setti
 
 ### System boundary
 
-<img src="https://github.com/zerateltu/VehiReLCA/blob/master/Figures%20folder/System%20boundary%20of%20this%20study.jpg" alt="Figure 1" width="1000" height="600">
+<img src="https://github.com/zerateltu/VehiReLCA/blob/master/Figures%20folder/System%20boundary%20of%20this%20study.jpg" alt="Figure 1" width="1200" height="600">
 
 **Figure 1.** System boundary of this study
 
