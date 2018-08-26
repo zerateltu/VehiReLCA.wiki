@@ -58,16 +58,21 @@ For example, separating scrap aluminum alloys from the rest of shredded scraps m
 5.	Random shuffling of the rows of “set-aside matrix”;
 6.	Add the shuffled “set-aside matrix” back to “scrap group-AE matrix” (element-wise addition)
 
-After sorting, the shredded scrap alloys of same metal group are re-melted, during which the some of the AEs are oxidized and entrained in the slag while others remain in the bulk liquid metal phase. To quantify the distribution of individual AEs requires metallurgical experiments and detailed thermodynamic modeling, which is beyond the scope of this study. A “thermodynamic filter matrix”, based on the yield data of AEs (in resulting intermediate scrap alloys) during re-melting process collected from literature, is applied to the sorted scrap flows (rows of the “scrap group-AE matrix”) to derive the intermediate scrap alloy matrix (where each row represents an intermediate scrap alloy of certain metal group)
-
 ![Figure 3](https://github.com/zerateltu/VehiReLCA/blob/master/Figures%20folder/Sorting%20w%20rand%20error.jpg)
 **Figure 3.** Illustration of applying a random sorting error
 
-### LCA_MOD
-The core of the LCA module is a physical input-output table (PIOT, dimension=n,n) that contains the metals of different degrees of fabrication (e.g., steel hot rolled, steel hot rolled & stamped). As the alloy demand vector y (n,1) is likely different between vehicle components (e.g., powertrain, body-in-white), the calculation of environmental impacts is an iterative process where each vehicle component undergoes the same calculation procedure illustrated below (Figure 1) and the total environmental impacts are summed across all components for an entire vehicle.
+After sorting, the shredded scrap alloys of same metal group are re-melted, during which the some of the AEs are oxidized and entrained in the slag while others remain in the bulk liquid metal phase. To quantify the distribution of individual AEs requires metallurgical experiments and detailed thermodynamic modeling, which is beyond the scope of this study. A “thermodynamic filter matrix”, based on the yield data of AEs (in resulting intermediate scrap alloys) during re-melting process collected from literature, is applied to the sorted scrap flows (rows of the “scrap group-AE matrix”) to derive the intermediate scrap alloy matrix (where each row represents an intermediate scrap alloy of certain metal group)
 
-![Figure 1](https://github.com/zerateltu/VehiReLCA/blob/master/Figures%20folder/LCA_module_component_lvl%20no_title.jpg)
-**Figure 1** Calculation procedure for environment impacts from vehicle component manufacturing
+**Blending:**
+After the intermediate scrap alloy is allocated to make different target alloy, blending may be necessary to ensure that none of the AEs exceed the limit of the respective target alloys. The following steps are involved in the blending
+
+_**Detailed equations are in the SI of the manuscript (in preparation) and will be available to public upon the publication of the article**_
+
+### LCA_MOD
+The core of the LCA module is a physical input-output table (PIOT, dimension=n,n) that contains the metals of different degrees of fabrication (e.g., steel hot rolled, steel hot rolled & stamped). As the alloy demand vector y (n,1) is likely different between vehicle components (e.g., powertrain, body-in-white), the calculation of environmental impacts is an iterative process where each vehicle component undergoes the same calculation procedure illustrated below (Figure 4) and the total environmental impacts are summed across all components for an entire vehicle.
+
+![Figure 4](https://github.com/zerateltu/VehiReLCA/blob/master/Figures%20folder/LCA_module_component_lvl%20no_title.jpg)
+**Figure 4.** Calculation procedure for environment impacts from vehicle component manufacturing
 
 The first step is to calculate the total material output vector x (n,1) using Leontief inverse of the PIOT (PIOT_A) and material demand vector y for a given vehicle component. Meanwhile, the normalized energy consumption for manufacturing individual material (vector EO) is broken down into several energy sources (vector ES) by a Hadamard product between the two vectors. The resulting vector is then multiplied (Hadamard product) by an energy efficiency (per energy source) vector (eff) to arrive at a normalized energy consumption matrix (m,n) with each row and each column representing energy use from a certain source (e.g., electricity use) and a certain manufacturing process (e.g., hot rolling of steel), respectively.
 
