@@ -25,7 +25,7 @@ This module uses an exogenous variable to input the inflows (vehicle demand) and
 ### LCA_MOD
 The core of the LCA module is a physical input-output table (PIOT, dimension=n,n) that contains the metals of different degrees of fabrication (e.g., steel hot rolled, steel hot rolled & stamped). As the alloy demand vector y (n,1) is likely different between vehicle components (e.g., powertrain, body-in-white), the calculation of environmental impacts is an iterative process where each vehicle component undergoes the same calculation procedure illustrated below (Figure S1) and the total environmental impacts are summed across all components for an entire vehicle.
 
-![Figure 1 Calculation procedure for environment impacts from vehicle component manufacturing](/Figures folder/LCA module_component lvl.jpg?raw=true)
+![Figure 1 Calculation procedure for environment impacts from vehicle component manufacturing](/Figures%folder/LCA %module_component%lvl.jpg)
 
 The first step is to calculate the total material output vector x (n,1) using Leontief inverse of the PIOT (PIOT_A) and material demand vector y for a given vehicle component. Meanwhile, the normalized energy consumption for manufacturing individual material (vector EO) is broken down into several energy sources (vector ES) by a Hadamard product between the two vectors. The resulting vector is then multiplied (Hadamard product) by an energy efficiency (per energy source) vector (eff) to arrive at a normalized energy consumption matrix (m,n) with each row and each column representing energy use from a certain source (e.g., electricity use) and a certain manufacturing process (e.g., hot rolling of steel), respectively.
 
