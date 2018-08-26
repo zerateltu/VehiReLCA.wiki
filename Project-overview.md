@@ -7,15 +7,16 @@ Closed-loop recycling has been assumed by many LCA studies of passenger vehicles
 As a result, current knowledge is incomplete and inconsistent with respect to the climate mitigation potential of closed-loop recycling of scrap alloys in passenger vehicles. The existing models are not adequate for closing the knowledge gaps, which poses a significant challenge for both policy design and future R&D on improving scrap alloy management from retired passenger vehicles. 
 
 ### Knowledge Gaps:
-* What are the factors that contribute to the uncertainties in quantifying climate mitigation potential?
-* If the uncertainties originates from variations in data sources, what are the 
-* If the uncertainties originates from variations in modeling approaches, how to 
-* How to quantify (both individually and jointly) the contribution of these factors to uncertainties?
+* What are the key factors of real-world scrap alloy management (e.g., technical details of a certain step) that are not represented by the existing modeling approaches?
+* How to parameterize these missing factors in the new model?
+* What are the existing factors of data sources and modeling approaches that contribute to the inconsistency in reported values of climate mitigation potential?
+* What are the boundary conditions (e.g., min & max values, coarsest & finest resolutions of a variable) of these factors?
+* How to quantify (both individually and jointly) the contribution of these (both existing and missing) factors given their boundary conditions?
 
 ### Technical Barriers:
-* A consistent modeling framework for is not available
-* A tool that automates modeling process
-* A comprehensive data set, reflective of current knowledge
+* A versatile model with functionalities and a resolution that is suitable for investigating different scenarios is not available
+* The same model that automates the uncertainty analysis of key factors is not available
+* A comprehensive data set, reflective of current knowledge of scrap alloy management from retired vehicles of different types, is not available for use in the model mentioned above.
 
 
 ### Expected Outcomes:
