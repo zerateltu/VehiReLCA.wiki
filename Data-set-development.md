@@ -14,7 +14,7 @@ This data set contains:
 ### Vehicle flow data from MFA studies
 This data set contains:
 * Vehicle inflows (demand) and outflows (retirement) from 1999 to 2050, with three different prediction assumptions
-* Three types of vehicle (i.e., internal combustion engine, plug-in hybrid, and battery-powered electric vehicles) with two configurations (i.e., conventional weight and light-weight)
+* Three types of vehicle (i.e., internal combustion engine, plug-in hybrid, and battery electric vehicles) with two configurations (i.e., conventional weight and light-weight)
 
 ### Vehicle alloy composition by component
 This data set contains:
