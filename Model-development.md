@@ -29,12 +29,23 @@ As illustrated in Figure 2, the mass of different alloys from a single vehicle (
 **Figure 2** Calculation procedure for scrap alloys in Dismantling step
 
 Where:
-	_**Alloy-to-recycling_matrix**_: an alloy (row=n) by vehicle component (column=j) matrix that contains the mass of alloy (kg) per vehicle that enters the recycling stream, (n,j)
-	**_Mat_com_matrix_**: an alloy (row=n) by vehicle component (column=j) matrix that contains the normalized mass composition of each vehicle component (kg/component), (n,j)
-	_**v_c**_: a vector of vehicle components and their mass (kg component/vehicle), (j,1)
+	_**Alloy-to-recycling_matrix**_: an alloy (row=n) by vehicle component (column=j) matrix that contains the mass of alloy (kg) per vehicle that enters the recycling stream, (n,j);
+	**_Mat_com_matrix_**: an alloy (row=n) by vehicle component (column=j) matrix that contains the normalized mass composition of each vehicle component (kg/component), (n,j);
+	_**v_c**_: a vector of vehicle components and their mass (kg component/vehicle), (j,1);
 	_**v_s**_: a vector representing the portion of components (%) entering the recycling stream, (j,1)
 
 The resulting matrix is scaled up by the (k) types of vehicles and corresponding volume (m) to form a 3D tensor “Scrap_Com_Vehi_matrix” where the rows (n) and columns (j) represent the total mass of different alloys (to be shredded) from different components of a certain type of vehicle, respectively; and the third dimension representing each of the k types of vehicles that corresponds to a specific (n,j) matrix.
+
+**Shredding**
+The scrap alloy mix vector (Sam_v, nx1) contains the mass of scrap alloys of different metal groups from shredding a certain type of vehicle component (Figure 3). In addition to mass, it is necessary to know the AE compositions of alloys such that the virgin material demand during Blending step could be quantified.
+
+![Figure 3](https://github.com/zerateltu/VehiReLCA/blob/master/Figures%20folder/Shredding.jpg)
+**Figure 3** Illustration of deriving “scrap alloy mix matrix (Sam-m)”
+
+Where:
+	_**Sam_m**_: mass of AE (m) in a scrap alloy (n) from a certain type of component, kg, (n,m);
+	**_Sam_v_**: mass of scrap alloy (n) from a certain type of component, kg, (n,1);
+	_**Alloy_com_matrix**_: normalized mass of AE (m) in a certain alloy (n) (kg/kg alloy), (n,m)
 
 ### LCA_MOD
 The core of the LCA module is a physical input-output table (PIOT, dimension=n,n) that contains the metals of different degrees of fabrication (e.g., steel hot rolled, steel hot rolled & stamped). As the alloy demand vector y (n,1) is likely different between vehicle components (e.g., powertrain, body-in-white), the calculation of environmental impacts is an iterative process where each vehicle component undergoes the same calculation procedure illustrated below (Figure 1) and the total environmental impacts are summed across all components for an entire vehicle.
