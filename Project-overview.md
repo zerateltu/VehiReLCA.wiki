@@ -14,7 +14,7 @@ As a result, current knowledge is incomplete and inconsistent with respect to th
 * How to quantify (both individually and jointly) the contribution of these (both existing and missing) factors to the inconsistency based on their boundary conditions at different scales (i.e., individual vehicle type and a fleet)?
 
 ### Technical Barriers:
-* Lack of a model with functionalities and a resolution that is suitable for investigating different scenarios (configurations of factors identified in "Knowledge gap") of closed-loop recycling of vehicle scrap alloys
+* Lack of a model with functionalities and a resolution that is suitable for investigating different scenarios (i.e., configurations of factors identified in "Knowledge gap") of closed-loop recycling of vehicle scrap alloys
 * The same model should also automates the uncertainty analysis of key factors in estimating the climate mitigation potential of closed-loop recycling of vehicle scrap alloys
 * A comprehensive data set, reflective of current knowledge of vehicle EoL and scrap alloy management, is not available for use in the model mentioned above.
 
