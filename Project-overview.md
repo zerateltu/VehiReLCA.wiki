@@ -14,7 +14,7 @@ As a result, current knowledge is incomplete and inconsistent with respect to th
 * How to quantify (both individually and jointly) the contribution of these (both existing and missing) factors to the inconsistency based on their boundary conditions at different scales (i.e., individual vehicle type and a fleet)?
 
 ### Technical Barriers:
-* Lack of a versatile model with functionalities and a resolution that is suitable for investigating different scenarios (configurations of factors identified in "Knowledge gap") of closed-loop recycling of vehicle scrap alloys
+* Lack of a model with functionalities and a resolution that is suitable for investigating different scenarios (configurations of factors identified in "Knowledge gap") of closed-loop recycling of vehicle scrap alloys
 * The same model should also automates the uncertainty analysis of key factors in estimating the climate mitigation potential of closed-loop recycling of vehicle scrap alloys
 * A comprehensive data set, reflective of current knowledge of vehicle EoL and scrap alloy management, is not available for use in the model mentioned above.
 
@@ -29,6 +29,7 @@ By filling the knowledge gaps and overcome the technical barriers identified abo
 5. With or without consideration of thermodynamic limits of alloy elements removal during scrap re-melting
 6. With or without consideration of scrap quality loss (i.e., blending may be needed when a certain or more alloy element concentrations in the re-melted scrap exceed or fall below the specification)
 7. Different alloy compositions of vehicle components
+8. Different combinations of min and max values of embedded energy of virgin metals and alloys
 * Quantify the uncertainties from varying vehicle fleet-related factors, including:
 1. Fleet profile (e.g., share of lightweight vehicles)
 2. Different assumptions of vehicle outflow (i.e., retirement of vehicles) from MFA studies
@@ -37,10 +38,11 @@ By filling the knowledge gaps and overcome the technical barriers identified abo
 2. Share of energy sources (e.g., share of electricity as energy source for steel hot rolling process)
 3. Energy source efficiency (e.g., the energy efficiency of a typical industrial boiler)
 4. Emission factors of energy sources (e.g., GHG emission factor for electricity)
-* Identify factors that , including:
-1. Factors whose boundary conditions are
+* Identify factors that need future research, including:
+1. Factors whose boundary conditions are currently not available in the literature
+2. Factors that are not feasible to parameterize in the model developed in this study (e.g., "cascading down-cycling" of scrap alloys from one component to another may be possible, but currently there is no sufficient information in the literature for parameterizing the thresholds for such a practice)
 
 ### Expected Contributions:
-* a comprehensive literature synthesis to understand quantitatively how these factors may influence the conclusion on the climate mitigation  of recycling metals in vehicle manufacturing.
-* 
-* A model that is scalable to accommodate the future updates in data and assumptions regarding these factors, which is necessary to ensure a consistent modeling methodology to continue improving the understanding of this topic.
+* a comprehensive literature synthesis to understand quantitatively how different factors of data and modeling approaches may influence the conclusion on the climate mitigation  of recycling metals in vehicle manufacturing.
+* A versatile model
+* The same model that is scalable to accommodate the future updates in data and assumptions regarding these factors, which is necessary to ensure a consistent modeling methodology to continue improving the understanding of this topic.
