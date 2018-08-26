@@ -15,7 +15,7 @@ As a result, current knowledge is incomplete and inconsistent with respect to th
 
 ### Technical Barriers:
 * Lack of a model with functionalities and a resolution that is suitable for investigating different scenarios (i.e., configurations of factors identified in "Knowledge gap") of closed-loop recycling of vehicle scrap alloys.
-* The same model should also automates the uncertainty analysis of key factors in estimating the climate mitigation potential of closed-loop recycling of vehicle scrap alloys.
+* The same model should also automate the uncertainty analysis of key factors in estimating the climate mitigation potential of closed-loop recycling of vehicle scrap alloys.
 * A comprehensive data set, reflective of current knowledge of vehicle EoL and scrap alloy management, is not available for use in the model mentioned above.
 
 ### Expected Outcomes:
