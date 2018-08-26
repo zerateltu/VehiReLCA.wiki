@@ -7,13 +7,13 @@ Closed-loop recycling has been assumed by many LCA studies of passenger vehicles
 As a result, current knowledge is incomplete and inconsistent with respect to the climate mitigation potential of closed-loop recycling of scrap alloys in passenger vehicles. The existing models are not adequate for closing the knowledge gaps, which poses a significant challenge for both policy design and future R&D on improving scrap alloy management from retired passenger vehicles. 
 
 ### Knowledge Gaps:
-There are multiple knowledge gaps with respect to, including:
-* What are the contributing factors to the variations? 
-* What are their values?
-* How to model (both individually and jointly) the influences of these factors?
+* What are the factors that contribute to the uncertainties in quantifying climate mitigation potential?
+* If the uncertainties originates from variations in data sources, what are the 
+* If the uncertainties originates from variations in modeling approaches, how to 
+* How to quantify (both individually and jointly) the contribution of these factors to uncertainties?
 
 ### Technical Barriers:
-* Consistent modeling framework
+* A consistent modeling framework for is not available
 * A tool that automates modeling process
 * A comprehensive data set, reflective of current knowledge
 
