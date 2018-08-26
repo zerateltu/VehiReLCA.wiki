@@ -9,7 +9,7 @@
 
 ### List of helper functions and [current status]
 * 1(a) Metal_data_parsing: parses parsing input data [_Done, wait for final check_]
-* 3(a) Dismantling: calculates the mass of dismantled components [_Done, wait for final check_]
-* 3(b) Shredding: calculates the alloying element concentration of shredded components and car hulk [_Done, wait for final check_]
-* 3(c) Sorting_and_remelting: 1) determines the distribution of shredded scraps between different metal groups; 2) forms intermediate scrap alloy by metal groups [_Done, wait for final check_]
-* 3(d) Blending: calculates the primary material needed for blending the intermediate scraps to "on-spec" [_Done, wait for final check_]
+* 3(a) Dismantling: calculates the mass of dismantled vehicle components [_Done, wait for final check_]
+* 3(b) Shredding: calculates the mass and alloying element concentration of shredded components and car hulk [_Done, wait for final check_]
+* 3(c) Sorting_and_remelting: 1) determines the mix of shredded scraps from different metal groups; 2) forms intermediate scrap alloy by metal groups [_Done, wait for final check_]
+* 3(d) Blending: calculates the virgin bulk metal and alloying elements needed for blending the intermediate scraps to required specifications [_Done, wait for final check_]
