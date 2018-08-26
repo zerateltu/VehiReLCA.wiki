@@ -5,7 +5,7 @@ It should be noted that these recycling benefits are contingent upon other setti
 ### Model structure
 The major modules and structure of the model are shown in Figure 1. The "Data_parsing_MOD" reformats the input data into the required formats by subsequent modules. The "MFA_MOD" provides new vehicle demand and number of vehicles retired in a given year, which is fed to both "EoL_MOD" and "LCA_MOD". In "EoL_MOD", the calculation of scrap alloys available to offset the demand 
 
-![Figure 1](https://github.com/zerateltu/VehiReLCA/blob/master/Figures%20folder/Model%20structure.jpg)
+![Figure 1](https://github.com/zerateltu/VehiReLCA/blob/master/Figures%20folder/Model%20structure.jpg =600x600)
 **Figure 1.** Model structure
 
 ### Major activities for model development
