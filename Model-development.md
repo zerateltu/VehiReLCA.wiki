@@ -20,17 +20,21 @@ This module calls "Metal_data_parsing" function to parse the input data of
 This module uses an exogenous variable to input the inflows (vehicle demand) and outflows (vehicle retirement) data from MFA studies. The total alloy demand is scaled based on the estimated inflows of all types of vehicles for a given year. Similarly, the total amount of alloy scraps that are potentially available for recycling is scaled based on the outflow of retired vehicles for a given year.
 
 ### EoL_MOD
-* Dismantling
-After retired vehicles are collected, the “de-polluting” process removes the battery, air conditioning refrigerant, fuel and other fluids. Next, different components of the vehicle (e.g., engine, wheels, tires) are dismantled for reuse/remanufacturing or for shredding (separately). The remaining “hulk” of the vehicle is sent to shredding to retrieved the scrap metal for recycling purpose (Duranceau and Spangenberger, 2011). For the purpose of this study, we focus solely on dismantled vehicle parts and car hulk that are shredded for scrap metal recycling. 
+**Dismantling**
+After retired vehicles are collected, the “de-polluting” process removes the battery, air conditioning refrigerant, fuel and other fluids. Next, different components of the vehicle (e.g., engine, wheels, tires) are dismantled for reuse/remanufacturing or for shredding (separately). The remaining “hulk” of the vehicle is sent to shredding to retrieved the scrap metal for recycling purpose. For the purpose of this study, we focus solely on dismantled vehicle parts and car hulk that are shredded for scrap metal recycling. 
 
-As illustrated in Figure S2, the mass of different alloys from a single vehicle (of a certain type) that enter the recycling stream can be calculated by:
+As illustrated in Figure 2, the mass of different alloys from a single vehicle (of a certain type) that enter the recycling stream can be calculated by:
+
+![Figure 2](https://github.com/zerateltu/VehiReLCA/blob/master/Figures%20folder/Dismantling_cal.jpg)
+**Figure 2** Calculation procedure for scrap alloys in Dismantling step
 
 Where:
-	: an alloy (row=n) by vehicle component (column=j) matrix that contains the mass of alloy (kg) per vehicle that enters the recycling stream, (n,j)
-	: an alloy (row=n) by vehicle component (column=j) matrix that contains the normalized mass composition of each vehicle component (kg/component), (n,j)
-	: a vector of vehicle components and their mass (kg component/vehicle), (j,1)
-	: a vector representing the portion of components (%) entering the recycling stream, (j,1)
+	_**Alloy-to-recycling_matrix**_: an alloy (row=n) by vehicle component (column=j) matrix that contains the mass of alloy (kg) per vehicle that enters the recycling stream, (n,j)
+	**_Mat_com_matrix_**: an alloy (row=n) by vehicle component (column=j) matrix that contains the normalized mass composition of each vehicle component (kg/component), (n,j)
+	_**v_c**_: a vector of vehicle components and their mass (kg component/vehicle), (j,1)
+	_**v_s**_: a vector representing the portion of components (%) entering the recycling stream, (j,1)
 
+The resulting matrix is scaled up by the (k) types of vehicles and corresponding volume (m) to form a 3D tensor “Scrap_Com_Vehi_matrix” where the rows (n) and columns (j) represent the total mass of different alloys (to be shredded) from different components of a certain type of vehicle, respectively; and the third dimension representing each of the k types of vehicles that corresponds to a specific (n,j) matrix.
 
 ### LCA_MOD
 The core of the LCA module is a physical input-output table (PIOT, dimension=n,n) that contains the metals of different degrees of fabrication (e.g., steel hot rolled, steel hot rolled & stamped). As the alloy demand vector y (n,1) is likely different between vehicle components (e.g., powertrain, body-in-white), the calculation of environmental impacts is an iterative process where each vehicle component undergoes the same calculation procedure illustrated below (Figure 1) and the total environmental impacts are summed across all components for an entire vehicle.
