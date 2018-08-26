@@ -43,6 +43,6 @@ By filling the knowledge gaps and overcome the technical barriers identified abo
 2. Factors that are not feasible to parameterize in the model developed in this study (e.g., "cascading down-cycling" of scrap alloys from one component to another may be possible, but currently there is no sufficient information in the literature for parameterizing the thresholds for such a practice)
 
 ### Expected Contributions:
-* a comprehensive literature synthesis to understand quantitatively how different factors of data and modeling approaches may influence the conclusion on the climate mitigation  of recycling metals in vehicle manufacturing.
+* A comprehensive literature synthesis to understand quantitatively how different factors of data and modeling approaches may influence the conclusion on the climate mitigation potential of closed-loop recycling of scrap alloys in passenger vehicles.
 * A versatile model
-* The same model that is scalable to accommodate the future updates in data and assumptions regarding these factors, which is necessary to ensure a consistent modeling methodology to continue improving the understanding of this topic.
+* The same model is scalable to accommodate the future updates in data and assumptions regarding these factors, which is necessary to ensure a consistent modeling methodology to continue improving the understanding of this topic.
