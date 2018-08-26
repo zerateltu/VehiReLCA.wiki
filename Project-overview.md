@@ -21,8 +21,10 @@ As a result, current knowledge is incomplete and inconsistent with respect to th
 ### Expected Outcomes:
 By filling the knowledge gaps and overcome the technical barriers identified above, this project is expected to produce following outcomes:
 * A systematic review of existing and missing factors of data and modeling approaches that contribute to the inconsistency in estimating climate mitigation potential of closed-loop recycling of vehicle scrap alloys
-* Quantifying the at both vehicle level and fleet level
-*
+* Quantify the contribution of these factors at both vehicle and fleet levels, including:
+1. 
+* Reveal
 
 ### Expected Contributions:
-* 
+* a comprehensive literature synthesis to understand quantitatively how these factors may influence the conclusion on the climate benefits of recycling metals in vehicle manufacturing.
+* present a model that is scalable to accommodate the future updates in data and assumptions regarding these factors, which is necessary to ensure a consistent modeling methodology to continue improving the understanding of this topic.
