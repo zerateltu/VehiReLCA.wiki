@@ -1,17 +1,17 @@
 ### Identify the knowledge gaps and technical barriers
 Research synthesis is conducted to understand the knowledge gaps and technical barriers. The following issues are identified from literature and are addressed in data set and model development of this project:  
-* Knowledge gaps:
+* Key factors of knowledge gaps:
 1. The scope (e.g., functional unit, system boundary) varies among individual studies, hence the results are hardly comparable, much less drawing a meaningful conclusion regarding the climate benefits of recycling. 
 2. The resolutions of data reported in literature also vary significantly from one study to another. For instance, in some studies, energy consumption is reported at the level of “steel” in general while in others, “steel” is further broken down into subcategories, such as hot/cold rolled steel and galvanized steel. Almost no existing LCA study investigated the scrap recycling at alloy level.
 3. As a major source of GHG emissions, energy consumption data of metal manufacturing steps often vary considerably, even for the same technology.
 4. Underlying assumptions of modeling approaches are often not transparent. For example, the electric grid mix and corresponding emission factors are seldom disclosed, which creates difficulty for understanding how much of the variation in results between different studies is originated from different assumptions. 
 5. Certain important technical details are missing in existing LCA models, including random sorting errors, possible cross-mixing of dismantled vehicle components, etc.
 * Technical barriers:
-1. 
-2. A model capable of parameterizing these underlying assumptions and accommodate data with different resolutions and value ranges for a consistent evaluation of climate mitigation potential is currently not available. 
+1. A data set of the boundary conditions (e.g., min & max values, coarsest & finest resolutions of a variable) of the factors identified above is not available.
+2. A model capable of parameterizing these factors and investigating different configurations of them is not available. 
 
 ### System boundary
-The system boundary of this study starts with ore extraction and processing for virgin materials and ends with EoL management of retired vehicles, with the exclusion of vehicle distribution and use phases.
+The system boundary of this study starts with ore extraction and processing for virgin metals and alloy elements and ends with EoL management of retired vehicles, with the exclusion of vehicle distribution and use phases.
 
 <img src="https://github.com/zerateltu/VehiReLCA/blob/master/Figures%20folder/System%20boundary%20of%20this%20study.jpg" alt="Figure 1" width="1000" height="500">
 
@@ -32,7 +32,7 @@ The major modules and structure of the model are shown in Figure 2. The interact
 The development of modules and helper functions are aimed to accomplish the following taskes.
 
 **Accommodate data with a high resolution**
-Research synthesis has shown that variation in  For example, most existing models use aggregated group of metals 
+Data with a higher resolution usually provide additional opportunity for than that with a lower resolution. For example, (e.g., alloy composition rather than metal composition of vehicle components)  For example, most existing models use aggregated group of metals 
 
 **Create functionalities that represent real-world practices:**
 There are multiple situations where functionalities that are crucial for understanding influence of real-world practices are missing from existing LCA models. For instance, by creating step-wise functions and different execution configurations for EoL module, we are able to investigate the possible difference in virgin material needs between "cross-mixing" and "no cross-mixing" scenarios (Figure 3). "Cross-mixing" refers to the situation where same vehicle component (e.g., engine blocks) from different types of vehicles are mixed together before shredding. This could potentially increase the heterogeneity of AE concentration of the re-melted scrap alloy, leading to a higher demand of virgin metals and alloying elements in the subsequent Blending step. Such a situation is likely to occur in real life, however, existing LCA models are not able to account for its potential influence on modeling results.
