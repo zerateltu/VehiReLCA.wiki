@@ -1,9 +1,14 @@
-### Mapping the knowledge gaps from literature
-Research synthesis is applied to understand the possible sources of variations in data and modeling approaches. The following issues are addressed in data set and model development:  
-* The scope (e.g., functional unit, system boundary) varies among individual studies, hence the results are hardly comparable, much less drawing a meaningful conclusion regarding the climate benefits of recycling. 
-* The resolutions of data reported in literature also vary significantly from one study to another. For instance, in some studies, energy consumption is reported at the level of “steel” in general while in others, “steel” is further broken down into subcategories, such as hot/cold rolled steel and galvanized steel. 
-* Underlying assumptions are often not transparent. For example, the electric grid mix and corresponding emission factors are seldom disclosed, which creates difficulty for understanding how much of the variation in results between different studies is originated from different assumptions. 
-* A model capable of parameterizing these underlying assumptions and accommodate data with different resolutions for a consistent evaluation of climate benefits is currently not available. 
+### Identify the knowledge gaps and technical barriers
+Research synthesis is conducted to understand the knowledge gaps and technical barriers. The following issues are identified from literature and are addressed in data set and model development of this project:  
+* Knowledge gaps:
+1. The scope (e.g., functional unit, system boundary) varies among individual studies, hence the results are hardly comparable, much less drawing a meaningful conclusion regarding the climate benefits of recycling. 
+2. The resolutions of data reported in literature also vary significantly from one study to another. For instance, in some studies, energy consumption is reported at the level of “steel” in general while in others, “steel” is further broken down into subcategories, such as hot/cold rolled steel and galvanized steel. Almost no existing LCA study investigated the scrap recycling at alloy level.
+3. As a major source of GHG emissions, energy consumption data of metal manufacturing steps often vary considerably, even for the same technology.
+4. Underlying assumptions of modeling approaches are often not transparent. For example, the electric grid mix and corresponding emission factors are seldom disclosed, which creates difficulty for understanding how much of the variation in results between different studies is originated from different assumptions. 
+5. Certain important technical details are missing in existing LCA models, including random sorting errors, possible cross-mixing of dismantled vehicle components, etc.
+* Technical barriers:
+1. 
+2. A model capable of parameterizing these underlying assumptions and accommodate data with different resolutions and value ranges for a consistent evaluation of climate mitigation potential is currently not available. 
 
 ### System boundary
 The system boundary of this study starts with ore extraction and processing for virgin materials and ends with EoL management of retired vehicles, with the exclusion of vehicle distribution and use phases.
@@ -24,12 +29,17 @@ The major modules and structure of the model are shown in Figure 2. The interact
 **Figure 2.** Model structure
 
 ### Major activities for model development
-**Create new functionalities:**
-There are multiple cases where new functionalities are needed to enable a more . For instance, by creating step-wise functions and different execution configurations for EoL module, we are able to investigate the possible difference in virgin material needs between "cross-mixing" and "no cross-mixing" scenarios (Figure 3). "Cross-mixing" refers to the situation where same vehicle component (e.g., engine blocks) from different types of vehicles are mixed together before shredding. This could potentially increase the , leading to higher virgin metal demand in the subsequent Blending step. Such a 
+The development of modules and helper functions for the model are 
+
+**Accommodate data with a high resolution**
+For example, most existing models use aggregated group of metals 
+
+**Create functionalities :**
+There are multiple cases where functionalities are needed to enable a more . For instance, by creating step-wise functions and different execution configurations for EoL module, we are able to investigate the possible difference in virgin material needs between "cross-mixing" and "no cross-mixing" scenarios (Figure 3). "Cross-mixing" refers to the situation where same vehicle component (e.g., engine blocks) from different types of vehicles are mixed together before shredding. This could potentially increase the in the re-melted scrap alloy, leading to a higher demand of virgin metals and alloying elements in the subsequent Blending step. Such a 
 
 <img src="https://github.com/zerateltu/VehiReLCA/blob/master/Figures%20folder/Two%20execution%20configurations%20of%20EoL%20module.jpg" alt="Figure 3" width="800" height="400">
 
 **Figure 3.** Execution configurations of EoL module for "cross-mixing" and "no cross-mixing" scenarios
 
 **Automate variation analysis:**
-Random sampling from min and max values to exhaust all possible combinations 
+Factor are identified from research synthesis on LCA studies related to the topic. Random sampling from min and max values to exhaust all possible combinations 
