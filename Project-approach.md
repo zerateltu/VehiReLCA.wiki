@@ -29,13 +29,13 @@ The major modules and structure of the model are shown in Figure 2. The interact
 **Figure 2.** Model structure
 
 ### Major activities for model development
-The development of modules and helper functions for the model are 
+The development of modules and helper functions are aimed to accomplish the following taskes.
 
 **Accommodate data with a high resolution**
-For example, most existing models use aggregated group of metals 
+Research synthesis has shown that variation in  For example, most existing models use aggregated group of metals 
 
-**Create functionalities :**
-There are multiple cases where functionalities are needed to enable a more . For instance, by creating step-wise functions and different execution configurations for EoL module, we are able to investigate the possible difference in virgin material needs between "cross-mixing" and "no cross-mixing" scenarios (Figure 3). "Cross-mixing" refers to the situation where same vehicle component (e.g., engine blocks) from different types of vehicles are mixed together before shredding. This could potentially increase the in the re-melted scrap alloy, leading to a higher demand of virgin metals and alloying elements in the subsequent Blending step. Such a 
+**Create functionalities that represent real-world practices:**
+There are multiple situations where functionalities that are crucial for understanding influence of real-world practices are missing from existing LCA models. For instance, by creating step-wise functions and different execution configurations for EoL module, we are able to investigate the possible difference in virgin material needs between "cross-mixing" and "no cross-mixing" scenarios (Figure 3). "Cross-mixing" refers to the situation where same vehicle component (e.g., engine blocks) from different types of vehicles are mixed together before shredding. This could potentially increase the heterogeneity of AE concentration of the re-melted scrap alloy, leading to a higher demand of virgin metals and alloying elements in the subsequent Blending step. Such a situation is likely to occur in real life, however, existing LCA models are not able to account for its potential influence on modeling results.
 
 <img src="https://github.com/zerateltu/VehiReLCA/blob/master/Figures%20folder/Two%20execution%20configurations%20of%20EoL%20module.jpg" alt="Figure 3" width="800" height="400">
 
