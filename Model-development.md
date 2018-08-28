@@ -17,7 +17,7 @@
 This module calls "Metal_data_parsing" function to parse the input data for the subsequent modules.
 
 ### MFA_MOD
-This module uses an exogenous variable to input the inflows (vehicle demand) and outflows (vehicle retirement) data from MFA studies. The total alloy demand is scaled based on the estimated inflows of all types of vehicles for a given year. Similarly, the total amount of alloy scraps that are potentially available for recycling is scaled based on the outflow of retired vehicles for a given year.
+This module uses an exogenous variable to input the inflows (new vehicles) and outflows (retired vehicles) data from MFA studies. The total alloy demand is scaled based on the estimated inflows of all types of vehicles for a given year. Similarly, the total amount of alloy scraps that are potentially available for recycling is scaled based on the outflow of retired vehicles for a given year.
 
 ### EoL_MOD
 **Dismantling:**
