@@ -29,7 +29,6 @@ As illustrated in Figure 1, the mass of different alloys from a single vehicle (
 **Figure 1.** Calculation procedure for scrap alloys in Dismantling step
 
 Where:
-	_**Alloy-to-recycling_matrix**_: an alloy (row=n) by vehicle component (column=j) matrix that contains the mass of alloy (kg) per vehicle that enters the recycling stream, (n,j);
 	**_Mat_com_matrix_**: an alloy (row=n) by vehicle component (column=j) matrix that contains the normalized mass composition of each vehicle component (kg/component), (n,j);
 	_**v_c**_: a vector of vehicle components and their mass (kg component/vehicle), (j,1);
 	_**v_s**_: a vector representing the portion of components (%) entering the recycling stream, (j,1)
