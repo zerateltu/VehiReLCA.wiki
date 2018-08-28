@@ -33,7 +33,7 @@ Where:
 	_**v_c**_: a vector of vehicle components and their mass (kg component/vehicle), (j,1);
 	_**v_s**_: a vector representing the portion of components (%) entering the recycling stream, (j,1)
 
-The resulting matrix is scaled up by the (k) types of vehicles and corresponding volume (m) to form a 3D tensor “Scrap_Com_Vehi_matrix” where the rows (n) and columns (j) represent the total mass of different alloys (to be shredded) from different components of a certain type of vehicle, respectively; and the third dimension representing each of the k types of vehicles that corresponds to a specific (n,j) matrix.
+A hadamard product is taken between _**v_c**_ and _**v_s**_ to calculate the mass of vehicle components that enter the recycling stream. The resulting vector is then diagonalized and dot-producted by **_Mat_com_matrix_**. The resulting matrix is scaled up by the (k) types of vehicles and corresponding volume (m) to form a 3D tensor “Scrap_Com_Vehi_matrix” where the rows (n) and columns (j) represent the total mass of different alloys (to be shredded) from different components of a certain type of vehicle, respectively; and the third dimension representing each of the k types of vehicles that corresponds to a specific (n,j) matrix.
 
 **Shredding:**
 The scrap alloy mix vector (Sam_v, nx1) contains the mass of scrap alloys of different metal groups from shredding a certain type of vehicle component (Figure 2). In addition to mass, it is necessary to know the AE compositions of alloys such that the virgin material demand during Blending step could be quantified.
