@@ -1,5 +1,5 @@
 ### Identify the knowledge gaps and technical barriers
-Research synthesis is conducted to understand the knowledge gaps and technical barriers. The following issues are identified from literature and are addressed in data set and model development of this project:  
+Research synthesis is conducted to understand the knowledge gaps and technical barriers. The following issues are identified and are addressed in data set and model development of this project:  
 * Key factors of knowledge gaps:
 1. The scope (e.g., functional unit, system boundary) varies among individual studies, hence the results are hardly comparable, much less drawing a meaningful conclusion regarding the climate benefits of recycling. 
 2. The resolutions of data reported in literature also vary significantly from one study to another. For instance, in some studies, energy consumption is reported at the level of “steel” in general while in others, “steel” is further broken down into subcategories, such as hot/cold rolled steel and galvanized steel. Almost no existing LCA study investigated the scrap recycling at alloy level.
@@ -19,7 +19,7 @@ The system boundary of this study starts with ore extraction and processing for 
 
 ### Model structure
 The major modules and structure of the model are shown in Figure 2. The interactions between modules are described below:
-* The "Data_parsing_MOD" reformats the input data into the required formats by subsequent modules. 
+* The "Data_parsing_MOD" parses the input data into the required formats by subsequent modules. 
 * The "MFA_MOD" provides new vehicle demand and number of vehicles retired in a given year, which is fed to both "EoL_MOD" and "LCA_MOD". 
 * In "EoL_MOD", the amount of treated scrap alloys (i.e., meeting the specifications) available for offsetting the demand of alloys for new vehicle production are calculated based on the number number of vehicles retired and corresponding alloy composition of vehicle components for a given year. The corresponding demand for virgin metals and alloying elements (for blending) are calculated too.
 * In "LCA_MOD", the total demand of alloys for new vehicle production are calculated based on the number of new vehicles to be produced and corresponding alloy composition of vehicle components for a given year. The total demand is updated by subtracting the amount of treated scrap alloys. The final amount of virgin materials (i.e., alloys, bulk metals and alloying elements) are calculated as: **"Total virgin alloy demand - alloy from scrap reuse + bulk metal for dilution + AE for addition"**. The total energy consumption and GHG emissions are calculated by multiplying the material demand with corresponding embedded and process energy values for manufacturing. 
