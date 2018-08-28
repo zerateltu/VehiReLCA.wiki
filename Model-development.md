@@ -2,7 +2,7 @@
 1. Data_parsing_MOD: a data parsing module [_Done, wait for final check_]
 2. MFA_MOD: generates number of vehicles (demand and retirement) of each type for a given span of years [_Done, wait for final check_]
 3. EoL_MOD: calculates the amount of scrap alloys that can be used for closed-loop recycling [_Done, wait for final check_]
-4. LCA_MOD: calculates the energy and GHG emissions of the vehicle life cycle (excluding use phase) [_Done, wait for final check_]
+4. LCA_MOD: calculates the energy consumptions and GHG emissions of the vehicle life cycle (excluding vehicle distribution and use phases) [_Done, wait for final check_]
 5. Visualization_MOD: generates plots of the LCA results [_Needs update_]
 6. Wrapper_MOD: a wrapper that runs all modules by a given execution configuration [_Not started_]
 
