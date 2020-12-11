@@ -1,4 +1,4 @@
-### Data sets [current status=complete]
+### Data sets
 * Data for LCA calculation
 * Vehicle flow data from MFA studies
 * Vehicle alloy composition by component
@@ -14,7 +14,7 @@ This data set contains:
 ### Vehicle flow data from MFA studies
 This data set contains:
 * Vehicle inflows (demand) and outflows (retirement) from 1999 to 2050, with three different prediction assumptions
-* Three types of vehicle (i.e., internal combustion engine, plug-in hybrid, and battery electric vehicles) with two configurations (i.e., conventional weight and lightweight)
+* Three powertrain types (i.e., internal combustion engine, plug-in hybrid, and battery electric vehicles) with two configurations (i.e., conventional weight and lightweight)
 
 ### Vehicle alloy composition by component
 This data set contains:
