@@ -24,7 +24,7 @@ The major modules and structure of the model are shown in Figure 2. The interact
 * In "EoL_MOD", the amount of treated scrap alloys (i.e., meeting the specifications) available for offsetting the total demand of alloys for new vehicle production are calculated based on the number number of vehicles retired and corresponding alloy composition of vehicle components for a given year. The corresponding demand for virgin metals and alloying elements (for blending) are calculated too.
 * In "LCA_MOD", the total demand of alloys for new vehicle production are calculated based on the number of new vehicles to be produced and corresponding alloy composition of vehicle components for a given year. The total demand is updated by subtracting the amount of treated scrap alloys. The final amount of virgin materials (i.e., alloys, bulk metals and alloying elements) are calculated as: **"Total virgin alloy demand - alloy from scrap reuse + bulk metal for dilution + AE for addition"**. The total energy consumption and GHG emissions are calculated by multiplying the material demand with corresponding embedded and process energy values for manufacturing. 
 
-<img src="https://github.com/zerateltu/VehiReLCA/blob/master/Figures%20folder/model%20structure.jpg" alt="Figure 2" width="300" height="250">
+<img src="https://github.com/zerateltu/VehiReLCA/blob/master/Figures%20folder/model%20structure.jpg" alt="Figure 2" width="600" height="500">
 
 **Figure 2.** Model structure
 
