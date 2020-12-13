@@ -6,11 +6,11 @@
 5. Wrapper_MOD: a wrapper that runs all modules by a given execution configuration
 
 ### List of helper functions
-* 1(a) Metal_data_parsing: parses input data [_Done, wait for final check_]
-* 3(a) Dismantling: calculates the mass of dismantled vehicle components [_Done, wait for final check_]
-* 3(b) Shredding: calculates the mass and alloying element concentration of shredded components and car hulk [_Done, wait for final check_]
-* 3(c) Sorting_and_remelting: 1) determines the mix of shredded scraps from different metal groups; 2) forms intermediate scrap alloy by metal groups [_Done, wait for final check_]
-* 3(d) Blending: calculates the virgin bulk metal and alloying elements needed for blending the intermediate scraps to required specifications [_Done, wait for final check_]
+* 1(a) Metal_data_parsing: parses input data
+* 3(a) Dismantling: calculates the mass of dismantled vehicle components
+* 3(b) Shredding: calculates the mass and alloying element concentration of shredded components and car hulk
+* 3(c) Sorting_and_remelting: 1) determines the mix of shredded scraps from different metal groups; 2) forms intermediate scrap alloy by metal groups
+* 3(d) Blending: calculates the virgin bulk metal and alloying elements needed for blending the intermediate scraps to required specifications 
 
 ### Data_parsing_MOD
 This module calls "Metal_data_parsing" function to parse the input data for the subsequent modules.
