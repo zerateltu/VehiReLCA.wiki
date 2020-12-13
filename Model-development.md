@@ -1,12 +1,11 @@
-### List of modules and [current status]
-1. Data_parsing_MOD: a data parsing module [_Done, wait for final check_]
-2. MFA_MOD: generates number of vehicles (demand and retirement) of each type for a given span of years [_Done, wait for final check_]
-3. EoL_MOD: calculates the amount of scrap alloys that can be used for closed-loop recycling [_Done, wait for final check_]
-4. LCA_MOD: calculates the energy consumptions and GHG emissions of the vehicle life cycle (excluding vehicle distribution and use phases) [_Done, wait for final check_]
-5. Visualization_MOD: generates plots of the LCA results [_Needs update_]
-6. Wrapper_MOD: a wrapper that runs all modules by a given execution configuration [_Not started_]
+### List of modules
+1. Data_parsing_MOD: a data parsing module
+2. MFA_MOD: generates number of vehicles (demand and retirement) of each type for a given span of years
+3. EoL_MOD: calculates the amount of scrap alloys that can be used for closed-loop recycling
+4. LCA_MOD: calculates the energy consumptions and GHG emissions of the vehicle life cycle (excluding vehicle distribution and use phases) 
+5. Wrapper_MOD: a wrapper that runs all modules by a given execution configuration
 
-### List of helper functions and [current status]
+### List of helper functions
 * 1(a) Metal_data_parsing: parses input data [_Done, wait for final check_]
 * 3(a) Dismantling: calculates the mass of dismantled vehicle components [_Done, wait for final check_]
 * 3(b) Shredding: calculates the mass and alloying element concentration of shredded components and car hulk [_Done, wait for final check_]
@@ -69,7 +68,7 @@ After the intermediate scrap alloy is allocated to make different target alloy, 
 2. _Addition of alloying elements (AEs)_: after dilution, the concentrations of certain AEs may fall below the limit; therefore, additional mass of these AEs need to be added to maintain the functionality of the target alloy.
 3. _Re-balancing_: blending also increases the total mass of the resulting target alloy, which may cause a surplus in its supply to the designated application (e.g., manufacturing a certain number of engines) and hence indicates an “over-allocation” of intermediate scrap alloy to this target alloy. Such an “over-allocation” may lead to an insufficient allocation of intermediate scrap alloy supply to other target alloys, leading to a higher demand for target alloys produced from virgin sources to fulfill the corresponding designated applications. Therefore, a re-balancing step may be necessary to: (1) re-allocate the mass such that minimal extra intermediate scrap alloy is assigned to making a certain target alloy while (2) ensuring that the demand for that target alloy is met after blending. Ideally, after re-balancing, a proper amount of the intermediate scrap alloy is allocated for manufacturing a certain target alloy such that mass of that target alloy after blending is equal to the demand for a designated application. Finally,feed the re-balanced mass allocation of intermediate scrap alloy to the beginning of the Blending step to update the virgin materials demand.
 
-_**Detailed equations employed in the Blending function are summarized in the SI of the manuscript (in preparation) and will be available to public upon the publication of the article**_
+_**Detailed equations employed in the Blending function are summarized in the SI of the manuscript (in preparation) and will be available  upon the publication of the article**_
 
 ### LCA_MOD
 The core of the LCA module is a physical input-output table (PIOT, dimension=n,n) that contains the metals of different degrees of fabrication (e.g., steel hot rolled, steel hot rolled & stamped). As the alloy demand vector y (n,1) is likely different between vehicle components (e.g., powertrain, body-in-white), the calculation of environmental impacts is an iterative process where each vehicle component undergoes the same calculation procedure illustrated below (Figure 4) and the total environmental impacts are summed across all components for an entire vehicle.
